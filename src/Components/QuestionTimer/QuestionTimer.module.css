@@ -1,0 +1,17 @@
+.question-time {
+  width: 50%;
+  height: 0.5rem;
+  border-radius: 24px;
+  background: #9e5ef8;
+  margin: 0;
+}
+
+.question-time::-webkit-progress-bar {
+  background: #6a558a;
+  border-radius: 24px;
+}
+
+.question-time::-webkit-progress-value {
+  background: #9e5ef8;
+  border-radius: 24px;
+}

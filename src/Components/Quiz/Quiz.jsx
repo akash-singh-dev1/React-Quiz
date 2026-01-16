@@ -1,16 +1,22 @@
 import s from "./Quiz.module.css";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import QUESTIONS from "../../Utils/questions.js";
 import quizCompleteImg from "../../assets/quiz-complete.png";
+import QuestionTimer from "../QuestionTimer/QuestionTimer.jsx";
 const Quiz = () => {
   // state for user response of question.
   const [userAnswers, setUserAnswers] = useState([]);
   //const to know the current active question index so that we don't need to add a state variable.
   const activeQuestionIndex = userAnswers.length;
   //function to store the user answer when it click an option.
-  const handleSelectAnswer = (selectedAnswer) => {
+  const handleSelectAnswer = useCallback((selectedAnswer) => {
     setUserAnswers((prevUserAnswer) => [...prevUserAnswer, selectedAnswer]);
-  };
+  }, []);
+  //function which get automatically called when an user doesn't answer the question within timelimit.
+  const handleSkipAnswer = useCallback(
+    () => handleSelectAnswer(null),
+    [handleSelectAnswer]
+  );
   //constant to know if the user QUESTIONS are finished or not.
   const quizIsComplete = QUESTIONS.length === activeQuestionIndex;
 
@@ -36,6 +42,11 @@ const Quiz = () => {
     <>
       <div className={s["quiz"]}>
         <div className={s["question"]}>
+          <QuestionTimer
+            timeout={10000}
+            onTimeout={handleSkipAnswer}
+            key={activeQuestionIndex}
+          />
           <h2>
             {QUESTIONS[activeQuestionIndex].text || "No Active Questions"}
           </h2>
