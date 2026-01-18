@@ -1,12 +1,15 @@
 import Header from "./Components/Header/Header";
 import Quiz from "./Components/Quiz/Quiz";
+import { QuizProvider } from "./Context/QuizContext";
 function App() {
   return (
     <>
-      <Header />
-      <main>
-        <Quiz />
-      </main>
+      <QuizProvider>
+        <Header />
+        <main>
+          <Quiz />
+        </main>
+      </QuizProvider>
     </>
   );
 }
