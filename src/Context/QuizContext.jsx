@@ -28,6 +28,9 @@ function quizReducer(state, action) {
     case "NEXT":
       return { ...state, currentAnsState: "" };
 
+    case "RESET":
+      return initialState;
+
     default:
       return state;
   }
@@ -72,6 +75,11 @@ export function QuizProvider({ children }) {
     selectAnswer(null);
   }, [selectAnswer]);
 
+  //function to reset the quiz.
+  const resetQuiz = useCallback(() => {
+    dispatch({ type: "RESET" });
+  }, []);
+
   return (
     <QuizContext.Provider
       value={{
@@ -80,6 +88,7 @@ export function QuizProvider({ children }) {
         quizIsComplete,
         selectAnswer,
         skipAnswer,
+        resetQuiz,
       }}
     >
       {children}
